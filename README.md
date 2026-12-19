@@ -6,77 +6,140 @@
 
 <h1 align="center">Bank Customer Transaction Analysis</h1>
 
-<p align="center">A visual exploration of customer activity, spending habits, and transaction categories using the BankSim sample dataset.</p>
-
 <p align="center">
-  <a href="#overview">Overview</a> · <a href="#visual-story">Charts</a> · <a href="#findings">Findings</a> · <a href="#method">Method</a> · <a href="#team">Team</a> · <a href="#deliverables">Downloads</a>
+  A clean, visual look at customer spending, transaction categories, and patterns in a synthetic banking dataset.
 </p>
 
 <p align="center">
-  <img alt="Python" src="https://img.shields.io/badge/Python-Data%20analysis-102A43?style=for-the-badge&logo=python&logoColor=white">
-  <img alt="SQLite" src="https://img.shields.io/badge/SQLite-Database-168AAD?style=for-the-badge&logo=sqlite&logoColor=white">
-  <img alt="Flask" src="https://img.shields.io/badge/Flask-Web%20dashboard-E9A23B?style=for-the-badge&logo=flask&logoColor=white">
+  <a href="https://bank-customer-transaction-analysis.onrender.com/"><img alt="Open Live Dashboard" src="https://img.shields.io/badge/OPEN%20LIVE%20DASHBOARD-168AAD?style=for-the-badge&logo=render&logoColor=white"></a>
 </p>
 
-<a id="overview"></a>
+<p align="center">
+  <a href="#project-snapshot">Snapshot</a> ·
+  <a href="#visual-story">Charts</a> ·
+  <a href="#key-findings">Findings</a> ·
+  <a href="#how-it-works">Method</a> ·
+  <a href="#run-the-dashboard">Run it</a> ·
+  <a href="#team">Team</a>
+</p>
 
-## Project overview
+<p align="center">
+  <img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-102A43?style=for-the-badge&logo=python&logoColor=white">
+  <img alt="Flask dashboard" src="https://img.shields.io/badge/Dashboard-Flask-168AAD?style=for-the-badge&logo=flask&logoColor=white">
+  <img alt="SQLite database" src="https://img.shields.io/badge/Database-SQLite-E9A23B?style=for-the-badge&logo=sqlite&logoColor=white">
+  <img alt="Five visualizations" src="https://img.shields.io/badge/Visuals-5%20charts-3C6E71?style=for-the-badge">
+</p>
+
+<a id="project-snapshot"></a>
+
+## Project snapshot
 
 | 29,733 | 4,026 | 15 | 180 days |
 |:---:|:---:|:---:|:---:|
-| transactions | customers | categories | simulated period |
+| sampled transactions | customers | spending categories | simulated period |
 
-This FDE mini project looks for patterns in transaction volume, customer spending, and merchant categories. The results are shown in a web dashboard with charts, summary figures, and tables.
+This FDE mini project explores how transaction activity and spending vary by category and over time. It includes a data-cleaning pipeline, encoded features, a SQLite database, seven SQL analyses, and a Flask dashboard with charts, filters, tables, and downloadable data.
 
-<strong>Color palette:</strong> Midnight navy <code>#102A43</code> · teal <code>#168AAD</code> · warm gold <code>#E9A23B</code> · soft mist <code>#F4F7FA</code>
-
-<a id="visual-story"></a>
+> **Palette:** Midnight navy `#102A43` · teal `#168AAD` · warm gold `#E9A23B` · soft mist `#F4F7FA`
 
 ## Visual story
 
 <p align="center">
-  <a href="./analysis-preview.svg"><img src="./analysis-preview.svg" alt="Bank transaction analysis results dashboard preview" width="100%"></a>
+  <a href="./analysis-preview.svg"><img src="./analysis-preview.svg" alt="Bank transaction analysis dashboard preview with category spending, activity over time, and data quality highlights" width="100%"></a>
 </p>
 
 The interactive dashboard and detailed charts are included in the source ZIP.
 
-<a id="findings"></a>
+<a id="key-findings"></a>
 
 ## Key findings
 
-- Transportation is the most frequent category in this sample, with 25,322 transactions.
-- Transportation accounts for about 60% of sampled transaction amount.
-- The cleaning process flagged 1,248 transaction amounts as outliers for careful comparison.
-- The source dataset is synthetic. Its fraud field is shown only as a descriptive label, not as a prediction about real people.
+- **Transportation leads the sample:** 25,322 transactions, about 85% of all sampled rows, and 60% of sampled spend.
+- **Spending is uneven across categories:** travel has a much higher average transaction amount than everyday categories in this sample.
+- **1,248 amounts are flagged as outliers** by the 1.5 × IQR rule. Original amounts are retained; a capped amount is added for robust comparisons.
+- **The source fraud label is about 1.27% of sampled rows.** Category rates are descriptive and should be interpreted carefully because the dataset is synthetic.
 
 <details>
-<summary><strong>See what the project includes</strong></summary>
+<summary><strong>See the project workflow</strong></summary>
 
-- Data collection from the BankSim financial transaction dataset.
-- Cleaning for missing values, duplicates, inconsistent values, and unusually high or low amounts.
-- Encoding of category, gender, and source age-code fields where needed.
-- Cleaned records stored in SQLite, with seven SQL queries for project insights.
-- Five charts and a web interface for viewing results.
+1. Load a systematic sample from the BankSim source.
+2. Standardize values; handle missing fields and duplicate rows; inspect inconsistent values and flag amount outliers.
+3. Encode gender, source age codes, and transaction categories.
+4. Save clean records to SQLite and run seven SQL insight queries.
+5. Explore the results in the web dashboard.
 
 </details>
 
-<a id="method"></a>
-
-## Dataset and method
-
-The project uses a systematic sample from <strong>BankSim: Synthetic data from a financial payment system</strong>. The <a href="https://github.com/prinz-nussknacker/banksim1">source repository</a> links the <a href="https://www.kaggle.com/datasets/ntnu-testimon/banksim1">Kaggle dataset</a>. The packaged dataset represents a simulation, not real bank customers, and the source does not specify a currency.
-
 <details>
-<summary><strong>Explore the analysis steps</strong></summary>
+<summary><strong>Explore the SQL questions</strong></summary>
 
-1. Standardize text and numeric fields and review data quality.
-2. Fill missing values using documented rules and remove duplicate transaction rows.
-3. Flag amount outliers while retaining original transaction amounts for reference.
-4. Encode category, gender, and source age-code values where needed.
-5. Store cleaned data in SQLite and query category, customer, time, and data-quality patterns.
-6. Show charts and summary results in the project dashboard.
+The queries cover category spend and volume, daily and 30-day trends, top customers by sampled spend, fraud-label share by category, activity by source age code and gender, and data-quality/outlier counts. See [`sql/analysis.sql`](./sql/analysis.sql) and the saved results in [`outputs/sql_results.md`](./outputs/sql_results.md).
 
 </details>
+
+<a id="how-it-works"></a>
+
+## How it works
+
+| Layer | Tools | What it does |
+|---|---|---|
+| Data preparation | Python, Pandas | Cleans, validates, encodes, and exports the sample |
+| Analysis | SQLite, SQL | Stores cleaned transactions and answers seven analysis questions |
+| Visuals | Matplotlib / Seaborn | Produces five charts for category, amount, fraud-label, and time patterns |
+| Web app | Flask, HTML, CSS, JavaScript | Serves metrics, charts, filters, records, and CSV download |
+
+### Dataset and data quality
+
+The source is **BankSim: Synthetic data from a financial payment system**, from the [source repository](https://github.com/prinz-nussknacker/banksim1), which links the [Kaggle dataset](https://www.kaggle.com/datasets/ntnu-testimon/banksim1). The packaged sample takes every twentieth source row; the preprocessing script can also use the full CSV. The source is synthetic, has no currency symbol, and uses numeric age codes rather than named age ranges.
+
+<details>
+<summary><strong>See cleaning and encoding details</strong></summary>
+
+- Standardizes text and numeric fields, fills missing values using documented rules, and removes duplicate transaction rows.
+- Drops the two source ZIP-code columns because they are constant in this dataset.
+- Preserves each original amount and adds an IQR-based outlier flag plus a capped comparison value.
+- Creates one-hot encoded gender, age-code, and category features.
+- Keeps the source fraud field as a label for descriptive analysis; it is not a fraud prediction model.
+
+</details>
+
+<a id="run-the-dashboard"></a>
+
+## Run the dashboard
+
+```bash
+python -m pip install -r requirements.txt
+python scripts/preprocess.py
+python app.py
+```
+
+Open `http://127.0.0.1:5000`. To process the full BankSim CSV, place it at `data/raw/banksim.csv` and run:
+
+```bash
+python scripts/preprocess.py --input data/raw/banksim.csv
+```
+
+<details>
+<summary><strong>Browse the main project files</strong></summary>
+
+```text
+app.py                         Flask backend and database access
+scripts/preprocess.py          Cleaning, encoding, charts, and SQL execution
+sql/analysis.sql               Seven insight queries
+data/raw/banksim_sample.csv    Packaged source sample
+data/processed/                Cleaned records and encoded features
+transactions.sqlite            SQLite database
+static/charts/                 Dashboard chart assets
+templates/                     Dashboard interface
+outputs/                       Quality report and SQL results
+```
+
+</details>
+
+## Deliverables
+
+- [Complete source code ZIP](./Bank_Customer_Transaction_Analysis.zip)
+- [Project presentation](./Bank_Customer_Transaction_Analysis.pptx)
 
 <a id="team"></a>
 
@@ -88,12 +151,5 @@ The project uses a systematic sample from <strong>BankSim: Synthetic data from a
 | D. Sri Charan Kumar Reddy | Team leader |
 | S. Sai Teja | Team member |
 | Hujaifa | Team member |
-
-<a id="deliverables"></a>
-
-## Project downloads
-
-- [Complete source code ZIP](./Bank_Customer_Transaction_Analysis.zip)
-- [Project presentation](./Bank_Customer_Transaction_Analysis.pptx)
 
 <p align="right"><a href="#top">Back to top ↑</a></p>
