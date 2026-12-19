@@ -45,7 +45,7 @@ This FDE mini project explores how transaction activity and spending vary by cat
 ## Visual story
 
 <p align="center">
-  <a href="https://bank-customer-transaction-analysis.onrender.com/"><img src="./analysis-preview.svg?v=2" alt="Open the live bank transaction dashboard showing category spending, activity over time, and data quality highlights" width="100%"></a>
+  <a href="https://bank-customer-transaction-analysis.onrender.com/"><img src="./dashboard-preview.svg" alt="Open the live bank transaction dashboard showing sample metrics, spending charts, and key insights" width="100%"></a>
 </p>
 
 <p align="center">
