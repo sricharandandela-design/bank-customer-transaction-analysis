@@ -35,16 +35,10 @@ This FDE mini project looks for patterns in transaction volume, customer spendin
 ## Visual story
 
 <p align="center">
-  <a href="./category-spend.svg"><img src="./category-spend.svg" alt="Transaction amount by category" width="48%"></a>
-  <a href="./transaction-volume.svg"><img src="./transaction-volume.svg" alt="Transaction volume over time" width="48%"></a>
+  <a href="./analysis-preview.svg"><img src="./analysis-preview.svg" alt="Bank transaction analysis results dashboard preview" width="100%"></a>
 </p>
-<p align="center">
-  <a href="./amount-distribution.svg"><img src="./amount-distribution.svg" alt="Distribution of transaction amounts" width="48%"></a>
-  <a href="./fraud-rate.svg"><img src="./fraud-rate.svg" alt="Source fraud label share by category" width="48%"></a>
-</p>
-<p align="center">
-  <a href="./daily-spend.svg"><img src="./daily-spend.svg" alt="Daily sampled spending trend" width="75%"></a>
-</p>
+
+The interactive dashboard and detailed charts are included in the source ZIP.
 
 <a id="findings"></a>
 
