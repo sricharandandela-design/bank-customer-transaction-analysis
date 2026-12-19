@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: bank-customer-transaction-analysis
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: >-
+      python -c "import zipfile; zipfile.ZipFile('Bank_Customer_Transaction_Analysis.zip').extractall('app')"
+      && python -m pip install -r app/requirements.txt
+    startCommand: cd app && python app.py
+    healthCheckPath: /api/health
+    autoDeployTrigger: off
