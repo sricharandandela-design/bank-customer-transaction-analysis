@@ -105,23 +105,10 @@ The source is **BankSim: Synthetic data from a financial payment system**, from 
 - Creates one-hot encoded gender, age-code, and category features.
 - Keeps the source fraud field as a label for descriptive analysis; it is not a fraud prediction model.
 
-</details>
 
-<a id="run-the-dashboard"></a>
 
-## Run the dashboard
 
-```bash
-python -m pip install -r requirements.txt
-python scripts/preprocess.py
-python app.py
-```
 
-Open `http://127.0.0.1:5000`. To process the full BankSim CSV, place it at `data/raw/banksim.csv` and run:
-
-```bash
-python scripts/preprocess.py --input data/raw/banksim.csv
-```
 
 <details>
 <summary><strong>Browse the main project files</strong></summary>
