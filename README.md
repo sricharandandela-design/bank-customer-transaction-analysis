@@ -151,7 +151,7 @@ outputs/                       Quality report and SQL results
 
 | Member | Role |
 |---|---|  
-| S. SAI TEJA 250200438| Team member |
+| G.V SANTHOSH REDDY 250200192| Team member |
 | D. Sri Charan Kumar Reddy 250200433| Team leader |
 | S. Sai Teja 250200438 | Team member |
 | N.S.Mahammad Hujefa 250200162| Team member |
